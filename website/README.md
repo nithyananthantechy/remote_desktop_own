@@ -3,48 +3,39 @@
 This folder is a static site: `index.html`, `vercel.json`, `assets/` (logo and favicons), and
 the two installers in `downloads/`.
 
-## Important: Vercel Hobby has a 100 MB upload limit
+## This repository is already wired for Vercel
 
-The two installers are ~73 MB **each** (~146 MB total), so a Hobby deployment that includes
-both `.exe` files will fail. Pick one of these:
+The two installers are published as assets of the **v1.0.0 GitHub Release**, and the page
+links to:
 
-### Option A (free, simplest) — GitHub Pages
+```
+https://github.com/nithyananthantechy/remote_desktop_own/releases/latest/download/NITECHSPARK-RemoteDesktop-Client-1.0.0-Setup.exe
+https://github.com/nithyananthantechy/remote_desktop_own/releases/latest/download/NITECHSPARK-RemoteDesktop-Admin-1.0.0-Setup.exe
+```
 
-GitHub Pages allows a 1 GB site with individual files up to 100 MB, so **both installers fit**.
-Push this folder to a repo, enable **Settings → Pages → Deploy from branch**, and the page works
-with the relative `./downloads/...` links unchanged.
+Because of that, the deployment only contains the page (~1 MB), which is well under Vercel's
+100 MB Hobby limit — the installers never touch the deployment.
 
-### Option B (free) — page on Vercel, installers on GitHub Releases
+The repository root `vercel.json` sets `outputDirectory` to `website`, so importing the repo
+at <https://vercel.com/new> needs **no settings**: choose the repo and press Deploy.
 
-1. Create a GitHub repo, e.g. `nitechspark/remote-desktop-releases` (public).
-2. Go to **Releases → Draft a new release**, tag `v1.0.0`, and attach:
-   - `NITECHSPARK-RemoteDesktop-Client-1.0.0-Setup.exe`
-   - `NITECHSPARK-RemoteDesktop-Admin-1.0.0-Setup.exe`
-3. Publish the release. The permanent links are:
+If your Vercel plan or settings ignore `outputDirectory`, set **Root Directory** to `website`
+in the project settings instead — the result is identical.
 
-   ```
-   https://github.com/<owner>/<repo>/releases/latest/download/NITECHSPARK-RemoteDesktop-Client-1.0.0-Setup.exe
-   https://github.com/<owner>/<repo>/releases/latest/download/NITECHSPARK-RemoteDesktop-Admin-1.0.0-Setup.exe
-   ```
+### New version checklist
 
-4. In `index.html`, replace the two `href="./downloads/..."` values with those URLs.
-5. Delete the `downloads/` folder (so the deployment stays under 100 MB) and deploy:
+1. `npm run dist:client` and `npm run dist:admin`
+2. Create a new GitHub Release (e.g. `v1.0.1`) and upload both EXEs
+3. Update the version number and SHA-256 values in `index.html`
 
-   ```powershell
-   npx vercel --prod
-   ```
+The page also pre-checks installers it hosts itself (same-origin only) and shows a
+"contact IT" notice instead of a raw 404 if a file is missing.
 
-The page checks each installer with a `HEAD` request. If a file is missing it disables the
-button and shows a "contact IT" notice instead of opening a raw 404 page.
+## Vercel Hobby has a 100 MB upload limit
 
-### Option C (paid) — everything on Vercel Pro
-
-Vercel Pro allows a 1 GB deployment. Keep `downloads/` in place and run `npx vercel --prod`.
-
-### Option D — intranet / own server
-
-The page works from any static host with no size limit (IIS, nginx, S3, Cloudflare R2). Upload
-the whole folder as-is; the relative `./downloads/...` links keep working.
+The two installers are ~73 MB **each** (~146 MB total), so a deployment that bundles both
+`.exe` files would fail. That is why they live on the GitHub Release instead. If you ever want
+them inside the deployment, use Vercel Pro (1 GB) or another static host.
 
 ## Local preview
 
@@ -57,6 +48,20 @@ python -m http.server 8123
 
 Open <http://127.0.0.1:8123>. The bundled `tools/serve-website.js` supports range requests, so
 large installer downloads are resumable.
+
+## Checksums
+
+```
+SHA-256  CCE0512120781694A0542DABCF75555F41A6B7E2DF4A886BA105FEBA4A2ACDAD  Admin
+SHA-256  A7DA90EE71E2A2B1DBC467863C0EA583EB4155CC36A3D6E62DD38CF2E75AAEA1  Client
+```
+
+Recompute after every rebuild:
+
+```powershell
+Get-FileHash .\downloads\*.exe -Algorithm SHA256
+```
+
 
 ## Checksums
 
