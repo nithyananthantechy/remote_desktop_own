@@ -176,9 +176,22 @@
   }
   .callout strong { color: #713f12; }
 
-  footer { background: var(--navy); color: #cbd5e1; padding: 30px 0; font-size: 13px; }
-  footer .wrap { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+  footer { background: var(--navy); color: #cbd5e1; padding: 34px 0 24px; font-size: 13px; }
   footer a { color: #93c5fd; }
+  .foot {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 22px; flex-wrap: wrap; padding-bottom: 18px;
+    border-bottom: 1px solid rgba(255,255,255,.12);
+  }
+  .foot-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: #e2e8f0; }
+  .foot-brand img { width: 28px; height: 28px; border-radius: 7px; display: block; }
+  .foot-links { display: flex; gap: 18px; flex-wrap: wrap; }
+  .foot-links a { font-weight: 600; }
+  .foot-links a:hover { color: #dbeafe; text-decoration: underline; }
+  .foot-bottom {
+    display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    margin-top: 16px; color: #94a3b8; font-size: 12.5px;
+  }
 
   .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
   .pill {
@@ -432,9 +445,22 @@
 </section>
 
 <footer>
-  <div class="wrap">
+  <div class="wrap foot">
+    <div class="foot-brand">
+      <img src="./assets/logo-128.png" alt="" width="28" height="28" />
+      <span>NITECHSPARK Remote Desktop</span>
+    </div>
+    <nav class="foot-links">
+      <a href="https://nitechspark.site" target="_blank" rel="noopener">nitechspark.site</a>
+      <a href="https://www.linkedin.com/company/nitechsparktech" target="_blank" rel="noopener">Company on LinkedIn</a>
+      <a href="https://www.linkedin.com/in/nithyananthan-nagarajan" target="_blank" rel="noopener">Founder on LinkedIn</a>
+      <a href="https://github.com/nithyananthantechy/remote_desktop_own" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/nithyananthantechy/remote_desktop_own/releases" target="_blank" rel="noopener">Release notes</a>
+    </nav>
+  </div>
+  <div class="wrap foot-bottom">
     <span>&copy; 2026 NITECHSPARK &middot; Nithyananthan TechSpark Solutions &middot; Erode, Tamil Nadu</span>
-    <span>Remote Desktop is for authorised company use only.</span>
+    <span>For authorised company use only.</span>
   </div>
 </footer>
 

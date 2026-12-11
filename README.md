@@ -3,6 +3,10 @@
 Remote access for company computers, with a central admin policy that decides exactly how
 each employee may use it. Two installers, one shared policy folder.
 
+**Links:** [Product page](website/index.html) · [Downloads](https://github.com/nithyananthantechy/remote_desktop_own/releases/latest) · [NITECHSPARK](https://nitechspark.site) · [Company on LinkedIn](https://www.linkedin.com/company/nitechsparktech) · [Founder on LinkedIn](https://www.linkedin.com/in/nithyananthan-nagarajan)
+
+**Docs:** [Project summary](docs/PROJECT-SUMMARY.md) · [LinkedIn launch copy](docs/LINKEDIN-POSTS.md)
+
 ## What gets installed
 
 | Installer | Who installs it | Role |
