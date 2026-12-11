@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NITECHSPARK Remote Desktop</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark"><img src="brand-logo.png" alt="NITECHSPARK" /></span>
+      <div class="brand-text">
+        <span class="brand-name">NITECHSPARK</span>
+        <span class="brand-sub">Remote Desktop · Employee Client</span>
+      </div>
+    </div>
+    <div class="topbar-meta">
+      <span class="identity" id="identity">Detecting machine…</span>
+      <span class="badge" id="policyBadge">No policy</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel wide">
+      <div class="panel-head">
+        <h2>My remote-access policy</h2>
+        <span class="muted small" id="policyFile"></span>
+      </div>
+      <div class="policy-card" id="policyCard">
+        <p class="muted">Loading policy…</p>
+      </div>
+
+      <div class="grid2">
+        <section class="subsection">
+          <h3>Request a remote session</h3>
+          <form id="clientRequestForm">
+            <label class="field">Target machine
+              <select id="targetSelect"></select>
+            </label>
+            <label class="check"><input type="checkbox" id="controlCheck" /> Request control (otherwise view only)</label>
+            <label class="field">Reason
+              <input type="text" id="reasonInput" placeholder="e.g. Need access to accounting PC" />
+            </label>
+            <button class="btn primary" type="submit">Send request</button>
+            <p class="hint" id="requestHint"></p>
+          </form>
+        </section>
+
+        <section class="subsection">
+          <h3>Incoming requests</h3>
+          <div id="incomingList"><p class="muted">No incoming requests.</p></div>
+        </section>
+      </div>
+
+      <section class="subsection">
+        <h3>Active sessions</h3>
+        <div id="sessionList"><p class="muted">No active sessions.</p></div>
+      </section>
+    </section>
+
+    <aside class="side">
+      <section class="panel">
+        <div class="panel-head"><h2>Outgoing requests</h2></div>
+        <div id="outgoingList"><p class="muted">None.</p></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><h2>How this deployment works</h2></div>
+        <ul class="notes">
+          <li>Only connections made through NITECHSPARK Remote Desktop are allowed.</li>
+          <li>Targets, time windows, view/control rights, session limits, IPs and file transfer are decided centrally by your administrator.</li>
+          <li>File download is allowed; file upload is blocked unless the administrator explicitly enables it.</li>
+        </ul>
+      </section>
+    </aside>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+</div>
+<script src="client.js"></script>
+</body>
+</html>

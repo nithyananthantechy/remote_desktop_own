@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="NITECHSPARK Remote Desktop">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14335f"/>
+      <stop offset="0.55" stop-color="#0d2244"/>
+      <stop offset="1" stop-color="#081426"/>
+    </linearGradient>
+    <linearGradient id="shield" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#60a5fa"/>
+      <stop offset="0.55" stop-color="#3b82f6"/>
+      <stop offset="1" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="spark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#bae6fd"/>
+      <stop offset="1" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- app tile -->
+  <rect x="0" y="0" width="512" height="512" rx="116" fill="url(#bg)"/>
+  <rect x="1.5" y="1.5" width="509" height="509" rx="114.5" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="3"/>
+
+  <!-- monitor -->
+  <rect x="106" y="110" width="300" height="228" rx="26"
+        fill="url(#glass)" stroke="#ffffff" stroke-width="18"/>
+  <rect x="238" y="338" width="36" height="42" fill="#ffffff"/>
+  <rect x="190" y="376" width="132" height="16" rx="8" fill="#ffffff"/>
+
+  <!-- secure shield inside the screen -->
+  <path d="M256 170 L212 189 V230 C212 256 230 272 256 282 C282 272 300 256 300 230 V189 Z"
+        fill="url(#shield)" stroke="#dbeafe" stroke-opacity="0.55" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M228 224 L248 244 L286 202"
+        fill="none" stroke="#ffffff" stroke-width="15"
+        stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- spark: the "tech spark" accent, kept clear of the monitor -->
+  <path d="M447 62 C450 84 456 90 478 93 C456 96 450 102 447 124 C444 102 438 96 416 93 C438 90 444 84 447 62 Z"
+        fill="url(#spark)"/>
+  <path d="M487 132 C488.6 143 492 146.4 503 148 C492 149.6 488.6 153 487 164 C485.4 153 482 149.6 471 148 C482 146.4 485.4 143 487 132 Z"
+        fill="#7dd3fc" fill-opacity="0.85"/>
+</svg>

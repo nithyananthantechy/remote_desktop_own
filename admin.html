@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NITECHSPARK Remote Desktop — Admin Console</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark"><img src="brand-logo.png" alt="NITECHSPARK" /></span>
+      <div class="brand-text">
+        <span class="brand-name">NITECHSPARK</span>
+        <span class="brand-sub">Remote Desktop · Central Admin</span>
+      </div>
+    </div>
+    <div class="topbar-meta">
+      <span class="policy-path" id="policyPath" title="Central policy file">Policy store</span>
+      <button class="btn ghost" id="btnRefresh" type="button">Refresh</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel wide">
+      <div class="panel-head">
+        <h2>Employees &amp; remote-access policy</h2>
+        <button class="btn primary" id="btnRequest" type="button">New remote session</button>
+      </div>
+      <div class="table-wrap">
+        <table class="grid" id="employeeTable">
+          <thead>
+            <tr>
+              <th>Machine</th>
+              <th>Access</th>
+              <th>Allowed targets</th>
+              <th>Hours</th>
+              <th>Permissions</th>
+              <th>Max</th>
+              <th>File transfer</th>
+              <th class="actions-col">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="employeeBody"></tbody>
+        </table>
+      </div>
+      <div class="empty" id="employeeEmpty" hidden>No employees enrolled yet. Enroll a machine from the panel on the right.</div>
+    </section>
+
+    <aside class="side">
+      <section class="panel">
+        <div class="panel-head"><h2>Enroll machine</h2></div>
+        <form class="inline-form" id="enrollForm">
+          <input type="text" id="enrollInput" placeholder="Machine name, e.g. DESKTOP-IT01" required />
+          <button class="btn solid" type="submit">Enroll</button>
+        </form>
+        <p class="hint">The name must match the hostname of the employee computer.
+          <button type="button" class="link-btn" id="btnUseLocal">Use this computer's name</button>
+        </p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><h2>Online machines</h2><span class="counter" id="presenceCount">0</span></div>
+        <ul class="list" id="presenceList"></ul>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><h2>Pending requests</h2><span class="counter" id="requestCount">0</span></div>
+        <ul class="list" id="requestList"></ul>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><h2>Active sessions</h2><span class="counter" id="sessionCount">0</span></div>
+        <ul class="list" id="sessionList"></ul>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><h2>Policy summary</h2></div>
+        <ul class="summary" id="policySummary"></ul>
+      </section>
+    </aside>
+  </main>
+</div>
+
+<dialog id="employeeModal" class="modal">
+  <form id="employeeForm" class="modal-card">
+    <div class="modal-head">
+      <h2 id="modalTitle">Edit policy</h2>
+      <button class="btn ghost" type="button" id="btnCloseTop">&times;</button>
+    </div>
+    <input type="hidden" id="fieldId" />
+    <div class="field-grid">
+      <label class="field span2">Display name
+        <input type="text" id="fieldName" placeholder="Employee / machine label" />
+      </label>
+      <label class="check span2"><input type="checkbox" id="fieldEnabled" /> Remote access enabled for this employee</label>
+      <label class="field span2">Allowed targets (comma separated machine names)
+        <input type="text" id="fieldTargets" placeholder="DESKTOP-01, DESKTOP-02" />
+      </label>
+      <p class="hint span2">Tip: include this computer's own name to test the admin console and the employee client on one machine.</p>
+      <label class="check span2"><input type="checkbox" id="fieldRestrictHours" /> Restrict to time window</label>
+      <label class="field">Start <input type="time" id="fieldStart" /></label>
+      <label class="field">End <input type="time" id="fieldEnd" /></label>
+      <div class="checks span2">
+        <label class="check"><input type="checkbox" id="fieldView" /> View</label>
+        <label class="check"><input type="checkbox" id="fieldControl" /> Control</label>
+      </div>
+      <label class="field">Max concurrent sessions
+        <input type="number" id="fieldMax" min="1" max="10" value="1" />
+      </label>
+      <label class="field">Allowed IPs (comma separated, blank = any)
+        <input type="text" id="fieldIPs" placeholder="192.168.1.20, 10.0.0.5" />
+      </label>
+      <div class="checks span2">
+        <label class="check"><input type="checkbox" id="fieldDownload" /> Allow file download</label>
+        <label class="check"><input type="checkbox" id="fieldUpload" /> Allow file upload</label>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <span class="modal-error" id="modalError"></span>
+      <button type="button" class="btn ghost" id="btnCancel">Cancel</button>
+      <button type="submit" class="btn primary">Save policy</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="requestModal" class="modal">
+  <form id="requestForm" class="modal-card">
+    <div class="modal-head">
+      <h2>New remote session</h2>
+      <button class="btn ghost" type="button" id="btnCloseReq">&times;</button>
+    </div>
+    <div class="field-grid">
+      <label class="field">Employee (requester)
+        <select id="reqFrom"></select>
+      </label>
+      <label class="field">Target machine
+        <select id="reqTo"></select>
+      </label>
+      <label class="check span2"><input type="checkbox" id="reqControl" /> Request desktop control (otherwise view only)</label>
+      <label class="field span2">Reason / ticket
+        <input type="text" id="reqReason" placeholder="e.g. Support ticket #1042" />
+      </label>
+      <div class="span2 policy-check" id="policyCheck"></div>
+    </div>
+    <div class="modal-actions">
+      <span class="modal-error" id="reqError"></span>
+      <button type="button" class="btn ghost" id="btnCancelReq">Cancel</button>
+      <button type="submit" class="btn primary">Send request</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="viewerModal" class="modal viewer">
+  <div class="modal-card viewer-card">
+    <div class="modal-head">
+      <h2 id="viewerTitle">Remote screen</h2>
+      <button class="btn ghost" type="button" id="btnCloseViewer">&times;</button>
+    </div>
+    <div class="viewer-stage" id="viewerStage">
+      <img id="viewerImage" alt="Remote screen" draggable="false" hidden />
+      <div class="viewer-empty" id="viewerEmpty">Waiting for the first frame…</div>
+    </div>
+    <div class="viewer-tools" id="viewerTools" hidden>
+      <input type="text" id="viewerTypeInput" placeholder="Type into the remote machine" />
+      <button class="btn small primary" type="button" id="btnSendType">Send text</button>
+    </div>
+    <div class="modal-actions">
+      <span class="muted small" id="viewerStatus"></span>
+      <button class="btn danger" type="button" id="btnEndViewer">End session</button>
+    </div>
+  </div>
+</dialog>
+
+<script src="admin.js"></script>
+</body>
+</html>

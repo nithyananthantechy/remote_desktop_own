@@ -1,0 +1,15 @@
+# dependencies
+node_modules/
+
+# build output
+release/
+dist/
+*.blockmap
+
+# installers are published on GitHub Releases, not committed
+website/downloads/*.exe
+
+# local tooling
+.vercel/
+.DS_Store
+Thumbs.db

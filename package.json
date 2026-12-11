@@ -1,0 +1,65 @@
+{
+  "name": "nitechspark-remote-desktop",
+  "productName": "NITECHSPARK Remote Desktop",
+  "version": "1.0.0",
+  "description": "Remote desktop access app with central admin policy control (per-employee rules)",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "start:admin": "electron . --role admin",
+    "start:client": "electron . --role client",
+    "icons": "node tools/make-icons.js",
+    "site": "node tools/serve-website.js",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder --win nsis",
+    "dist:admin": "node tools/build-windows.js admin",
+    "dist:client": "node tools/build-windows.js client"
+  },
+  "author": "Nithyananthan Nagarajan",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.13.3",
+    "sharp": "^0.35.6"
+  },
+  "build": {
+    "appId": "site.nitechspark.remotedesktop",
+    "productName": "NITECHSPARK Remote Desktop",
+    "copyright": "Copyright © 2026 NITECHSPARK",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "policy-path.js",
+      "policy-engine.js",
+      "input-injector.js",
+      "admin.html",
+      "admin.js",
+      "client.html",
+      "client.js",
+      "styles.css",
+      "brand-logo.png",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "NITECHSPARK Remote Desktop",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico"
+    }
+  }
+}
