@@ -1,7 +1,17 @@
 # Publishing the download page
 
+**Live now:** https://nithyananthantechy.github.io/remote_desktop_own/
+
+The repo is served by **GitHub Pages** (branch `main`, root). The root `index.html` forwards to
+`website/`, which is the real page. Installers come from the GitHub Release, so Pages only
+serves ~1 MB of HTML/CSS/images.
+
+Vercel is also pre-wired: import the repo at <https://vercel.com/new>, press Deploy, and the
+root `vercel.json` serves `website/` directly (`outputDirectory`). If your plan ignores that
+setting, set **Root Directory** to `website` instead.
+
 This folder is a static site: `index.html`, `vercel.json`, `assets/` (logo and favicons), and
-the two installers in `downloads/`.
+the two installers in `downloads/` (local only, git-ignored).
 
 ## This repository is already wired for Vercel
 
